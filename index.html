@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温州肯恩大学三位一体考试综合计算系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <div class="logo-text">
+                    <h1>温州肯恩大学</h1>
+                    <p>三位一体考试综合计算系统</p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" id="calc-btn">综合分计算</button>
+            <button class="nav-btn" id="estimate-btn">高考分数预估</button>
+        </nav>
+
+        <main class="main-content">
+            <section id="calc-section" class="section active">
+                <div class="card">
+                    <h2>综合分计算</h2>
+                    <p class="description">根据学考分数、校考分数和高考分数计算综合分</p>
+                    
+                    <form class="calculator-form" id="calc-form">
+                        <div class="form-group">
+                            <label for="xuekao-score">学考分数</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="xuekao-score" class="form-input" min="0" max="150" step="0.1" placeholder="请输入学考分数">
+                                <span class="input-unit">分</span>
+                            </div>
+                            <span class="range-hint">范围：0-150分</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="xiaokao-score">校考分数</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="xiaokao-score" class="form-input" min="0" max="100" step="0.1" placeholder="请输入校考分数">
+                                <span class="input-unit">分</span>
+                            </div>
+                            <span class="range-hint">范围：0-100分</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gaokao-score">高考分数</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="gaokao-score" class="form-input" min="0" max="750" step="1" placeholder="请输入高考分数">
+                                <span class="input-unit">分</span>
+                            </div>
+                            <span class="range-hint">范围：0-750分</span>
+                        </div>
+
+                        <button type="button" class="reset-btn" id="calc-reset">重置</button>
+                    </form>
+
+                    <div class="result-panel" id="calc-result">
+                        <div class="result-title">计算结果</div>
+                        <div class="result-content">
+                            <div class="calculation-steps">
+                                <div class="step">
+                                    <span class="step-label">学考部分：</span>
+                                    <span class="step-value" id="calc-step1">-</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-label">校考部分：</span>
+                                    <span class="step-value" id="calc-step2">-</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-label">高考部分：</span>
+                                    <span class="step-value" id="calc-step3">-</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="final-result">
+                                    <span class="result-label">综合分：</span>
+                                    <span class="result-value" id="calc-final">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="estimate-section" class="section">
+                <div class="card">
+                    <h2>高考分数预估</h2>
+                    <p class="description">基于目标综合分75分，反向推算所需高考分数</p>
+                    
+                    <form class="calculator-form" id="estimate-form">
+                        <div class="form-group">
+                            <label for="estimate-xuekao">学考分数</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="estimate-xuekao" class="form-input" min="0" max="150" step="0.1" placeholder="请输入学考分数">
+                                <span class="input-unit">分</span>
+                            </div>
+                            <span class="range-hint">范围：0-150分</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estimate-xiaokao">校考分数</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="estimate-xiaokao" class="form-input" min="0" max="100" step="0.1" placeholder="请输入校考分数">
+                                <span class="input-unit">分</span>
+                            </div>
+                            <span class="range-hint">范围：0-100分</span>
+                        </div>
+
+                        <div class="target-info">
+                            <span class="target-label">目标综合分：</span>
+                            <span class="target-value">75分</span>
+                        </div>
+
+                        <button type="button" class="reset-btn" id="estimate-reset">重置</button>
+                    </form>
+
+                    <div class="result-panel" id="estimate-result">
+                        <div class="result-title">预估结果</div>
+                        <div class="result-content">
+                            <div class="calculation-steps">
+                                <div class="step">
+                                    <span class="step-label">学考部分占比：</span>
+                                    <span class="step-value" id="est-step1">-</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-label">校考部分占比：</span>
+                                    <span class="step-value" id="est-step2">-</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-label">剩余需高考贡献：</span>
+                                    <span class="step-value" id="est-step3">-</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="final-result">
+                                    <span class="result-label">预估高考分数：</span>
+                                    <span class="result-value highlight" id="est-final">-</span>
+                                </div>
+                            </div>
+                            <div class="note">
+                                <strong>说明：</strong>本预估基于目标综合分75分计算，实际录取分数可能因当年考试情况有所调整。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 温州肯恩大学 | 三位一体考试综合计算系统</p>
+            <p class="disclaimer">本系统仅供参考，实际录取以学校官方公布为准</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
